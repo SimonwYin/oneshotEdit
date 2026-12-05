@@ -1,0 +1,28 @@
+#!/bin/bash
+###
+ # @Author: xmasker
+ # @Date: 2025-06-17 13:16:51
+### 
+
+# 定义输出文件
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." || exit 1
+
+output_file="K_result3.log"
+
+# 清空输出文件（如果文件已经存在）
+> $output_file
+
+
+# FeMNIST
+echo "Executing python main.py --dataset FeMNIST --model nistcnn --local_epochs 30 --algs_to_run 'fedfisher_kfac' --mode 'whole' --alpha 0.5 --num_client 20 --rho 0.5 --edit_type stream …………"
+echo "Executing python main.py --dataset FeMNIST --model nistcnn --local_epochs 30 --algs_to_run 'fedfisher_kfac' --mode 'whole' --alpha 0.5 --num_client 20 --rho 0.5 --edit_type stream" >> $output_file
+python main.py --dataset FeMNIST --model nistcnn --local_epochs 30 --algs_to_run 'fedfisher_kfac' --mode 'sosa' --alpha 0.5 --num_client 20 --rho 0.5 >> $output_file 2>&1
+
+
+# # 打印并执行第二个 Python 脚本，将输出重定向到文件
+# echo "Executing script2.py" >> $output_file
+# python3 script2.py >> $output_file 2>&1
+
+# # 打印并执行第三个 Python 脚本，将输出重定向到文件
+# echo "Executing script3.py" >> $output_file
+# python3 script3.py >> $output_file 2>&1

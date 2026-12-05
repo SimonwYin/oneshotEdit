@@ -1,0 +1,5 @@
+# Start from the repository environment (torch, torchvision, nngeometry, etc.).
+-r ../requirements.txt
+
+# Only FedRR adds this dependency.
+torch-optimizer
